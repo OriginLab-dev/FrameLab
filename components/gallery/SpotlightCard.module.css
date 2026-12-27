@@ -1,0 +1,71 @@
+.spotlightCard {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+/* Soft interior radial-gradient light following the pointer */
+.spotlightGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+      280px circle at var(--spot-x) var(--spot-y),
+      rgba(232, 152, 110, 0.13) 0%,
+      rgba(83, 187, 186, 0.08) 38%,
+      transparent 70%
+    ),
+    radial-gradient(
+      180px circle at var(--spot-x) var(--spot-y),
+      rgba(83, 187, 186, 0.09) 0%,
+      transparent 65%
+    );
+  transition: opacity 320ms var(--ease-hover-tilt);
+}
+
+/* Subtle metallic copper/teal rim illumination near the pointer */
+.spotlightBorder {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgba(232, 152, 110, 0.62) 0%,
+    rgba(83, 187, 186, 0.45) 42%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 320ms var(--ease-hover-tilt);
+}
+
+.spotlightContent {
+  position: relative;
+  z-index: 3;
+  display: contents;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlightGlow,
+  .spotlightBorder {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlightGlow,
+  .spotlightBorder {
+    transition: none;
+  }
+}

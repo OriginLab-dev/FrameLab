@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Atlas — FrameLab Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'petrol-void': '#070C0E',
+        'petrol-ground': '#0A1114',
+        'petrol-surface': '#141D22',
+        'petrol-elevated': '#1C272D',
+        'petrol-border': '#293237',
+        'copper': '#C97E56',
+        'copper-bright': '#E8986E',
+        'on-copper': '#1F0A00',
+        'teal': '#329F9F',
+        'teal-bright': '#53BBBA',
+        'on-teal': '#002020',
+        'primary': '#E8986E',
+        'on-primary': '#341100',
+        'secondary': '#53BBBA',
+        'on-secondary': '#002020',
+        'surface': '#0A1114',
+        'on-surface': '#E9F2F9',
+        'surface-container': '#141D22',
+        'on-surface-variant': '#A3ADB3',
+        'outline': '#566066',
+        'outline-variant': '#293237',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"SUSE"', 'sans-serif'],
+        'headline': ['"SUSE"', 'sans-serif'],
+        'title': ['"SUSE"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '1.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-tilt': '280ms',
+        'card-focus': '650ms',
+        'page-reveal': '900ms',
+      },
+      transitionDelay: {
+        'hover-tilt': '0ms',
+        'card-focus': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-tilt': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-focus': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'page-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body { background-color: #070C0E; color: #E9F2F9; overflow-x: hidden; }
+  </style>
+</head>
+<body class="bg-petrol-void text-on-surface font-body antialiased selection:bg-copper-bright selection:text-on-copper">
+
+  <div class="relative min-h-[1024px] w-full flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="webgl-stage" class="fixed inset-0 z-0">
+      <img id="webgl-fallback" src="images/image_1.png" alt="Orbital Atlas deep-space 3D render" class="w-full h-full object-cover opacity-85">
+    </div>
+
+    <header class="relative z-20 w-full px-gutter-lg lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a href="../framelab-home/FrameLabHome.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-petrol-surface/90 text-on-surface border border-petrol-border backdrop-blur-md hover:border-teal-bright transition-colors duration-hover-tilt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-bright">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to gallery</span>
+      </a>
+      <span class="font-mono text-mono-sm text-teal-bright tabular-nums" data-design-text-token="mono-sm">02 / SPACE EXPERIENCE / FRAMELAB</span>
+    </header>
+
+    <footer class="relative z-20 w-full px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-lg bg-petrol-void/85 backdrop-blur-md p-gutter-lg rounded-lg border border-petrol-border">
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Orbital Atlas</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          A real-time celestial cartography study mapping deep-space orbital rings, starfield depth, and telemetry.
+        </p>
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-petrol-surface border border-petrol-border font-mono text-mono-xs text-teal-bright">THREE.JS</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-petrol-surface border border-petrol-border font-mono text-mono-xs text-copper-bright">ORBITAL RINGS</span>
+        </div>
+      </div>
+
+      <a href="../framelab-experience-concrete/ConcreteRhythmExperience.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-petrol-surface/90 text-on-surface border border-petrol-border backdrop-blur-md hover:border-copper-bright font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-bright">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Next experience</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('webgl-stage');
+      var fallback = document.getElementById('webgl-fallback');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!window.THREE) return;
+      try {
+        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        if (fallback) fallback.hidden = true;
+        stage.appendChild(renderer.domElement);
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color('#070C0E');
+        var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.6, 5.8);
+
+        var sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(1.1, 48, 48),
+          new THREE.MeshStandardMaterial({ color: 0x10191e, metalness: 0.75, roughness: 0.3 })
+        );
+        var ring1 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.85, 0.015, 16, 120),
+          new THREE.MeshBasicMaterial({ color: 0x53bbba })
+        );
+        ring1.rotation.x = 1.25;
+        var ring2 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.35, 0.012, 16, 120),
+          new THREE.MeshBasicMaterial({ color: 0xe8986e })
+        );
+        ring2.rotation.x = 1.4;
+        ring2.rotation.y = 0.4;
+        scene.add(sphere, ring1, ring2);
+
+        var l1 = new THREE.PointLight(0x53bbba, 3.2, 20); l1.position.set(-3, 2, 3);
+        var l2 = new THREE.PointLight(0xe8986e, 2.8, 20); l2.position.set(3, -1, 3);
+        scene.add(new THREE.AmbientLight(0x142228, 0.9), l1, l2);
+
+        window.addEventListener('resize', function () {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!reducedMotion) {
+            ring1.rotation.z += 0.003;
+            ring2.rotation.z -= 0.002;
+          }
+          camera.lookAt(0, 0, 0);
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        if (fallback) fallback.hidden = false;
+      }
+    })();
+  </script>
+
+
+</body></html>
