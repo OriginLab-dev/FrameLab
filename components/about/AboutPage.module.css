@@ -107,6 +107,16 @@
   gap: 88px;
 }
 
+@media (min-width: 640px) {
+  .main {
+    padding: calc(124px + env(safe-area-inset-top, 0px))
+      max(32px, env(safe-area-inset-right, 0px))
+      calc(80px + env(safe-area-inset-bottom, 0px))
+      max(32px, env(safe-area-inset-left, 0px));
+    gap: 104px;
+  }
+}
+
 @media (min-width: 1024px) {
   .main {
     padding: 152px 32px 96px;
@@ -224,7 +234,7 @@
 
 /* Section 01 — Hero */
 .hero {
-  min-height: calc(100svh - 160px);
+  min-height: min(calc(100svh - 160px), 780px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -556,16 +566,35 @@
   will-change: transform, opacity;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .cardGridThree {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+  }
+
+  .cardGridThree > :last-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 1024px) {
+  .cardGridThree {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cardGridThree > :last-child {
+    grid-column: auto;
+  }
+
   .capabilitiesGrid {
     grid-column: 5 / span 8;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .serviceCard {
+    padding: 20px;
   }
 }
 

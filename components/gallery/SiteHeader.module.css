@@ -15,7 +15,8 @@
 @media (min-width: 640px) {
   .header {
     padding: calc(20px + env(safe-area-inset-top, 0px))
-      clamp(18px, 3vw, 48px) 16px;
+      max(32px, env(safe-area-inset-right, 0px)) 16px
+      max(32px, env(safe-area-inset-left, 0px));
     gap: 16px;
   }
 }
