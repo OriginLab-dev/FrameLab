@@ -92,17 +92,18 @@
 
 @media (min-width: 640px) {
   .main {
-    padding: 8px 24px;
+    padding: 12px 32px;
   }
 
   .grid {
-    gap: 28px;
+    gap: 36px;
+    align-content: center;
   }
 }
 
 @media (min-width: 1024px) {
   .main {
-    padding: 12px clamp(40px, 5vw, 72px);
+    padding: 12px clamp(28px, 4vw, 64px);
   }
 
   .grid {
@@ -140,14 +141,15 @@
 
 @media (min-width: 640px) {
   .stage {
-    max-width: 512px;
-    height: clamp(310px, 44dvh, 390px);
+    max-width: 560px;
+    height: clamp(320px, 40dvh, 415px);
     perspective: 1400px;
   }
 }
 
 @media (min-width: 1024px) {
   .stage {
+    max-width: 512px;
     height: clamp(380px, 60dvh, 520px);
   }
 }
@@ -455,6 +457,9 @@
 
 @media (min-width: 640px) {
   .infoColumn {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
     gap: 24px;
   }
 }
@@ -462,8 +467,10 @@
 @media (min-width: 1024px) {
   .infoColumn {
     grid-column: 8 / span 5;
+    max-width: none;
+    margin: 0;
     gap: 28px;
-    padding-left: 16px;
+    padding-left: clamp(8px, 1.5vw, 20px);
   }
 }
 

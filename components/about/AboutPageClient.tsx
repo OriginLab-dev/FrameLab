@@ -269,8 +269,8 @@ export function AboutPageClient() {
 
       mm.add(
         {
-          isDesktop: "(min-width: 768px)",
-          isMobile: "(max-width: 767px)",
+          isDesktop: "(min-width: 1024px)",
+          isMobile: "(max-width: 1023px)",
         },
         (context) => {
           const { isDesktop } = context.conditions as {

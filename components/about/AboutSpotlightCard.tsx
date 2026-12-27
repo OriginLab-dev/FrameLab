@@ -85,7 +85,7 @@ export function AboutSpotlightCard({
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
-      if (reducedMotion || window.innerWidth < 768) {
+      if (reducedMotion || window.innerWidth < 1024) {
         return;
       }
 
