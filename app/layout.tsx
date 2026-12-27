@@ -46,6 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${suse.variable} ${commissioner.variable} ${splineSansMono.variable}`}
+      suppressHydrationWarning
     >
       <body>{children}</body>
     </html>
