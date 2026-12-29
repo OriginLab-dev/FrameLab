@@ -278,6 +278,8 @@ export function LiquidMetalCanvas() {
     document.addEventListener("mouseleave", onPointerLeave);
 
     let rafId = 0;
+    let scrollTimeout = 0;
+    let paused = false;
     const startTime = performance.now();
 
     const drawFrame = (elapsed: number, now: number) => {
@@ -308,10 +310,37 @@ export function LiquidMetalCanvas() {
       drawFrame(1.2, performance.now());
     } else {
       const loop = (now: number) => {
+        if (paused) return;
+
         drawFrame((now - startTime) * 0.001, now);
         rafId = window.requestAnimationFrame(loop);
       };
+
+      const pauseWhileScrolling = () => {
+        paused = true;
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(scrollTimeout);
+        scrollTimeout = window.setTimeout(() => {
+          paused = false;
+          rafId = window.requestAnimationFrame(loop);
+        }, 140);
+      };
+
       rafId = window.requestAnimationFrame(loop);
+      window.addEventListener("scroll", pauseWhileScrolling, { passive: true });
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(scrollTimeout);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("pointermove", onPointerMove);
+        document.removeEventListener("mouseleave", onPointerLeave);
+        window.removeEventListener("scroll", pauseWhileScrolling);
+        if (buffer) gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      };
     }
 
     return () => {

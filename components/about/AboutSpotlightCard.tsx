@@ -38,6 +38,7 @@ export function AboutSpotlightCard({
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
+    let spotlightActive = false;
 
     if (subscriberCount === 0) {
       window.addEventListener("pointermove", handleWindowPointerMove, {
@@ -48,6 +49,8 @@ export function AboutSpotlightCard({
     subscriberCount += 1;
 
     const resetCard = () => {
+      if (!spotlightActive && el.dataset.tilted !== "1") return;
+      spotlightActive = false;
       el.style.setProperty("--spot-opacity", "0");
       if (el.dataset.tilted === "1") {
         el.dataset.tilted = "0";
@@ -77,6 +80,7 @@ export function AboutSpotlightCard({
 
       const x = px - rect.left;
       const y = py - rect.top;
+      spotlightActive = true;
       el.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
       el.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
       el.style.setProperty("--spot-opacity", "1");
@@ -102,7 +106,15 @@ export function AboutSpotlightCard({
 
     const onScroll = () => {
       if (!pointerState.inside) return;
-      updateFromPoint(pointerState.x, pointerState.y);
+      const elementAtPointer = document.elementFromPoint(
+        pointerState.x,
+        pointerState.y
+      );
+      if (elementAtPointer && el.contains(elementAtPointer)) {
+        updateFromPoint(pointerState.x, pointerState.y);
+      } else {
+        resetCard();
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {

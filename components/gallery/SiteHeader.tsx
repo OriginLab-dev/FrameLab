@@ -5,17 +5,23 @@ import styles from "./SiteHeader.module.css";
 interface SiteHeaderProps {
   activeRoute: "gallery" | "about";
   fixed?: boolean;
+  hidden?: boolean;
   showCta?: boolean;
 }
 
 export function SiteHeader({
   activeRoute,
   fixed = false,
+  hidden = false,
   showCta = false,
 }: SiteHeaderProps) {
   return (
     <header
-      className={`${styles.header} ${fixed ? styles.headerFixed : ""}`}
+      className={`${styles.header} ${fixed ? styles.headerFixed : ""} ${
+        hidden ? styles.headerHidden : ""
+      }`}
+      aria-hidden={hidden || undefined}
+      inert={hidden}
     >
       <Link href="/" className={styles.brand}>
         <FrameLabLogo size={28} />

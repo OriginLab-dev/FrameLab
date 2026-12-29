@@ -6,9 +6,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FrameLabLogo } from "@/components/gallery/FrameLabLogo";
 import { SiteHeader } from "@/components/gallery/SiteHeader";
-import { AboutAtmosphere } from "./AboutAtmosphere";
+import { StarfieldCanvas } from "@/components/gallery/StarfieldCanvas";
 import { AboutSpotlightCard } from "./AboutSpotlightCard";
-import { LiquidMetalCanvas } from "./LiquidMetalCanvas";
 import styles from "./AboutPage.module.css";
 
 const CONTACT_EMAIL = "pd743701@gmail.com";
@@ -242,7 +241,48 @@ function SectionDivider() {
 
 export function AboutPageClient() {
   const pageRef = useRef<HTMLDivElement>(null);
+  const starOffsetRef = useRef(0);
   const [copied, setCopied] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let scrollAccumulator = 0;
+    let ticking = false;
+
+    const updateHeader = () => {
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - lastScrollY;
+
+      if (currentScrollY < 72) {
+        setHeaderHidden(false);
+        scrollAccumulator = 0;
+      } else {
+        scrollAccumulator += scrollDelta;
+
+        if (scrollAccumulator > 12) {
+          setHeaderHidden(true);
+          scrollAccumulator = 0;
+        } else if (scrollAccumulator < -12) {
+          setHeaderHidden(false);
+          scrollAccumulator = 0;
+        }
+      }
+
+      lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleCopyEmail = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -396,7 +436,6 @@ export function AboutPageClient() {
                     rotateY: -12,
                     rotateZ: -3.2,
                     opacity: 0.12,
-                    filter: "blur(6px)",
                   },
                   {
                     xPercent: 0,
@@ -406,7 +445,6 @@ export function AboutPageClient() {
                     rotateY: 0,
                     rotateZ: 0,
                     opacity: 1,
-                    filter: "blur(0px)",
                     ease: "power2.out",
                   },
                   0
@@ -421,7 +459,6 @@ export function AboutPageClient() {
                     rotateY: 0,
                     rotateZ: 0,
                     opacity: 0.2,
-                    filter: "blur(6px)",
                   },
                   {
                     xPercent: 0,
@@ -431,7 +468,6 @@ export function AboutPageClient() {
                     rotateY: 0,
                     rotateZ: 0,
                     opacity: 1,
-                    filter: "blur(0px)",
                     ease: "power2.out",
                   },
                   0.04
@@ -446,7 +482,6 @@ export function AboutPageClient() {
                     rotateY: 12,
                     rotateZ: 3.2,
                     opacity: 0.12,
-                    filter: "blur(6px)",
                   },
                   {
                     xPercent: 0,
@@ -456,7 +491,6 @@ export function AboutPageClient() {
                     rotateY: 0,
                     rotateZ: 0,
                     opacity: 1,
-                    filter: "blur(0px)",
                     ease: "power2.out",
                   },
                   0
@@ -620,10 +654,12 @@ export function AboutPageClient() {
 
   return (
     <div ref={pageRef} className={styles.page}>
-      <SiteHeader activeRoute="about" fixed showCta />
+      <SiteHeader activeRoute="about" fixed hidden={headerHidden} showCta />
 
-      <LiquidMetalCanvas />
-      <AboutAtmosphere />
+      <StarfieldCanvas
+        scrollOffsetRef={starOffsetRef}
+        className={styles.starfield}
+      />
 
       <main className={styles.main}>
         {/* SECTION 01 — Hero */}
@@ -991,12 +1027,12 @@ export function AboutPageClient() {
               </AboutSpotlightCard>
             </div>
           </section>
-        </div>
 
         {/* SECTION 06 — Contact */}
-        <div className={styles.sectionBlock}>
+        </div>
+        <footer className={styles.footerSection}>
           <SectionDivider />
-          <section className={styles.section}>
+          <section className={`${styles.section} ${styles.footerContact}`}>
             <div className={styles.contactLeft} data-paragraph-group>
               <div className={styles.eyebrowRow}>
                 <FrameLabLogo size={20} />
@@ -1088,16 +1124,17 @@ export function AboutPageClient() {
               </AboutSpotlightCard>
             </div>
           </section>
-        </div>
+          <div className={styles.footerDivider} aria-hidden="true" />
 
         {/* SECTION 07 — Closing */}
-        <div className={styles.sectionBlock}>
-          <SectionDivider />
-          <footer className={styles.footerSection}>
+        <section className={styles.footerClosing}>
             <span className={styles.eyebrowCopper}>07 — COLLECTION</span>
             <div className={styles.footerRow}>
               <div className={styles.footerCopy} data-paragraph-group>
-                <h2 className={styles.displayHeading} data-heading-reveal>
+                <h2
+                  className={`${styles.displayHeading} ${styles.footerHeading}`}
+                  data-heading-reveal
+                >
                   <span className={styles.headingLine} data-heading-line>
                     Explore the collection
                   </span>
@@ -1133,8 +1170,8 @@ export function AboutPageClient() {
                 <span>Back to gallery</span>
               </Link>
             </div>
-          </footer>
-        </div>
+        </section>
+        </footer>
       </main>
 
       <div className={styles.persistentBadge} aria-hidden="true">

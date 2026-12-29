@@ -54,8 +54,12 @@ export function AboutAtmosphere() {
     }));
 
     let rafId = 0;
+    let scrollTimeout = 0;
+    let paused = false;
 
     const draw = () => {
+      if (paused) return;
+
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
@@ -83,10 +87,23 @@ export function AboutAtmosphere() {
       rafId = window.requestAnimationFrame(draw);
     };
 
+    const pauseWhileScrolling = () => {
+      paused = true;
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollTimeout);
+      scrollTimeout = window.setTimeout(() => {
+        paused = false;
+        rafId = window.requestAnimationFrame(draw);
+      }, 140);
+    };
+
     rafId = window.requestAnimationFrame(draw);
+    window.addEventListener("scroll", pauseWhileScrolling, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollTimeout);
+      window.removeEventListener("scroll", pauseWhileScrolling);
       window.removeEventListener("resize", resize);
     };
   }, []);

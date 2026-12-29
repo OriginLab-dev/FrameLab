@@ -97,7 +97,7 @@ export function StarfieldCanvas({
     let rafId = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -154,7 +154,7 @@ export function StarfieldCanvas({
     }
 
     const galaxyStars: GalaxyStar[] = [];
-    const galaxyStarCount = 400;
+    const galaxyStarCount = 600;
     for (let i = 0; i < galaxyStarCount; i += 1) {
       const inCluster = i < 120;
       const clusterRef = inCluster ? starClusters[i % clusterCount] : null;
@@ -195,7 +195,7 @@ export function StarfieldCanvas({
     }
 
     const deepStars: DeepStar[] = [];
-    const deepCount = 140;
+    const deepCount = 220;
     for (let k = 0; k < deepCount; k += 1) {
       const dDepth = Math.random() * 0.5 + 0.1;
       deepStars.push({
@@ -211,23 +211,50 @@ export function StarfieldCanvas({
       });
     }
 
+    const deepBatches = Array.from({ length: 8 }, () => [] as number[]);
+    const makeStarBatches = () =>
+      Array.from({ length: 12 }, () => [] as number[]);
+    const galaxyBatches = {
+      copper: makeStarBatches(),
+      teal: makeStarBatches(),
+      star: makeStarBatches(),
+    };
+    const haloBatches = {
+      copper: makeStarBatches(),
+      teal: makeStarBatches(),
+      star: makeStarBatches(),
+    };
+
+    const fillCircleBatch = (circles: number[], fillStyle: string) => {
+      if (circles.length === 0) return;
+      ctx.beginPath();
+      for (let i = 0; i < circles.length; i += 3) {
+        const x = circles[i];
+        const y = circles[i + 1];
+        const radius = circles[i + 2];
+        ctx.moveTo(x + radius, y);
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+      }
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    };
+
     const project = (
       dist: number,
       angle: number,
       cx: number,
       cy: number,
       maxRadius: number,
-      tiltAngle: number,
+      tiltCos: number,
+      tiltSin: number,
       squash: number
     ) => {
       const r = dist * maxRadius;
       const gx = Math.cos(angle) * r;
       const gy = Math.sin(angle) * r * squash;
-      const cosT = Math.cos(tiltAngle);
-      const sinT = Math.sin(tiltAngle);
       return {
-        x: cx + gx * cosT - gy * sinT,
-        y: cy + gx * sinT + gy * cosT,
+        x: cx + gx * tiltCos - gy * tiltSin,
+        y: cy + gx * tiltSin + gy * tiltCos,
       };
     };
 
@@ -245,12 +272,15 @@ export function StarfieldCanvas({
       const cy = h * 0.5 + pointerOffsetY * 0.7 - (currentScroll - 1.5) * 14;
       const maxRadius = Math.max(w, h) * 0.62;
       const tiltAngle = -0.34;
+      const tiltCos = Math.cos(tiltAngle);
+      const tiltSin = Math.sin(tiltAngle);
       const squash = 0.54;
 
       if (!reducedMotion) {
         galaxySpin += 0.00018;
       }
 
+      for (const batch of deepBatches) batch.length = 0;
       for (let k = 0; k < deepStars.length; k += 1) {
         const ds = deepStars[k];
         if (!reducedMotion) {
@@ -265,10 +295,15 @@ export function StarfieldCanvas({
         const dAlpha =
           ds.alpha *
           (reducedMotion ? 0.85 : 0.68 + 0.32 * Math.sin(ds.phase));
-        ctx.fillStyle = `rgba(233, 242, 249, ${dAlpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(dx, dy, ds.r, 0, Math.PI * 2);
-        ctx.fill();
+        const bucket = Math.min(7, Math.max(1, Math.round(dAlpha * 20)));
+        deepBatches[bucket].push(dx, dy, ds.r);
+      }
+
+      for (let bucket = 1; bucket < deepBatches.length; bucket += 1) {
+        fillCircleBatch(
+          deepBatches[bucket],
+          `rgba(233, 242, 249, ${(bucket / 20).toFixed(2)})`
+        );
       }
 
       for (let d = 0; d < nebularDust.length; d += 1) {
@@ -283,7 +318,8 @@ export function StarfieldCanvas({
           cx,
           cy,
           maxRadius,
-          tiltAngle,
+          tiltCos,
+          tiltSin,
           squash
         );
         const nAlpha =
@@ -295,7 +331,6 @@ export function StarfieldCanvas({
             : nd.kind === "core"
               ? coreNebula
               : tealNebula;
-        ctx.save();
         ctx.globalAlpha = nAlpha;
         ctx.drawImage(
           sprite,
@@ -304,12 +339,19 @@ export function StarfieldCanvas({
           nd.size,
           nd.size
         );
-        ctx.restore();
       }
+      ctx.globalAlpha = 1;
 
       if (!reducedMotion) {
         for (let c = 0; c < starClusters.length; c += 1) {
           starClusters[c].angle += starClusters[c].speed;
+        }
+      }
+
+      for (const kind of ["copper", "teal", "star"] as const) {
+        for (let bucket = 0; bucket < 12; bucket += 1) {
+          galaxyBatches[kind][bucket].length = 0;
+          haloBatches[kind][bucket].length = 0;
         }
       }
 
@@ -330,7 +372,8 @@ export function StarfieldCanvas({
           cx,
           cy,
           maxRadius,
-          tiltAngle,
+          tiltCos,
+          tiltSin,
           squash
         );
 
@@ -342,29 +385,43 @@ export function StarfieldCanvas({
           ? 0.9
           : 0.65 + 0.35 * Math.sin(s.phase);
         const alpha = s.baseAlpha * twinkle;
-
-        if (s.kind === "copper") {
-          ctx.fillStyle = `rgba(232, 152, 110, ${alpha.toFixed(3)})`;
-        } else if (s.kind === "teal") {
-          ctx.fillStyle = `rgba(83, 187, 186, ${alpha.toFixed(3)})`;
-        } else {
-          ctx.fillStyle = `rgba(233, 242, 249, ${alpha.toFixed(3)})`;
-        }
-
-        ctx.beginPath();
-        ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        const bucket = Math.min(11, Math.max(1, Math.round(alpha * 18)));
+        galaxyBatches[s.kind][bucket].push(px, py, s.r);
 
         if (s.hasHalo) {
-          ctx.beginPath();
-          ctx.arc(px, py, s.r * 3.4, 0, Math.PI * 2);
-          ctx.fillStyle =
-            s.kind === "copper"
-              ? `rgba(201, 126, 86, ${(alpha * 0.18).toFixed(3)})`
-              : s.kind === "teal"
-                ? `rgba(50, 159, 159, ${(alpha * 0.18).toFixed(3)})`
-                : `rgba(233, 242, 249, ${(alpha * 0.12).toFixed(3)})`;
-          ctx.fill();
+          haloBatches[s.kind][bucket].push(px, py, s.r * 3.4);
+        }
+      }
+
+      const palettes = {
+        copper: [232, 152, 110],
+        teal: [83, 187, 186],
+        star: [233, 242, 249],
+      } as const;
+
+      for (const kind of ["copper", "teal", "star"] as const) {
+        const [r, g, b] = palettes[kind];
+        for (let bucket = 1; bucket < 12; bucket += 1) {
+          fillCircleBatch(
+            galaxyBatches[kind][bucket],
+            `rgba(${r}, ${g}, ${b}, ${(bucket / 18).toFixed(2)})`
+          );
+          if (kind === "star") {
+            fillCircleBatch(
+              haloBatches[kind][bucket],
+              `rgba(${r}, ${g}, ${b}, ${(bucket / 150).toFixed(3)})`
+            );
+          } else if (kind === "copper") {
+            fillCircleBatch(
+              haloBatches[kind][bucket],
+              `rgba(201, 126, 86, ${(bucket / 100).toFixed(3)})`
+            );
+          } else {
+            fillCircleBatch(
+              haloBatches[kind][bucket],
+              `rgba(50, 159, 159, ${(bucket / 100).toFixed(3)})`
+            );
+          }
         }
       }
     };
