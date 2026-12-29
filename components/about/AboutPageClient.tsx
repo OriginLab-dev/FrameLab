@@ -793,7 +793,7 @@ export function AboutPageClient() {
         {/* SECTION 02 — Practice */}
         <div className={styles.sectionBlock}>
           <SectionDivider />
-          <section className={styles.section}>
+          <section id="practice" className={styles.section}>
             <div className={styles.sectionHeader}>
               <span className={styles.eyebrowTeal}>02 — PRACTICE</span>
               <h2 className={styles.sectionTitle} data-heading-reveal>
@@ -824,7 +824,7 @@ export function AboutPageClient() {
         {/* SECTION 03 — Capabilities */}
         <div className={styles.sectionBlock}>
           <SectionDivider />
-          <section className={styles.section}>
+          <section id="capabilities" className={styles.section}>
             <div className={styles.sectionHeader}>
               <span className={styles.eyebrowCopper}>03 — CAPABILITIES</span>
               <h2 className={styles.sectionTitle} data-heading-reveal>
@@ -866,7 +866,7 @@ export function AboutPageClient() {
         {/* SECTION 04 — Process */}
         <div className={styles.sectionBlock}>
           <SectionDivider />
-          <section className={styles.section}>
+          <section id="process" className={styles.section}>
             <div className={styles.sectionHeader}>
               <span className={styles.eyebrowCopper}>04 — PROCESS</span>
               <h2 className={styles.sectionTitle} data-heading-reveal>
@@ -1028,149 +1028,111 @@ export function AboutPageClient() {
             </div>
           </section>
 
-        {/* SECTION 06 — Contact */}
+        {/* Unified contact, collection, and site footer */}
         </div>
-        <footer className={styles.footerSection}>
+        <footer className={styles.footerSection} aria-label="FrameLab footer">
           <SectionDivider />
-          <section className={`${styles.section} ${styles.footerContact}`}>
-            <div className={styles.contactLeft} data-paragraph-group>
-              <div className={styles.eyebrowRow}>
-                <FrameLabLogo size={20} />
-                <span className={styles.eyebrowTeal}>06 — CONTACT</span>
-              </div>
-              <h2 className={styles.contactTitle} data-heading-reveal>
-                <span className={styles.headingLine} data-heading-line>
-                  Have a project
-                </span>
-                <span className={styles.headingLine} data-heading-line>
-                  in mind?
-                </span>
-              </h2>
-              <p className={styles.bodyMuted} data-paragraph>
-                Available for select freelance collaborations, product launches,
-                and interactive web experiences.
-              </p>
-            </div>
-
-            <div className={styles.contactCardWrap} data-cine-group>
-              <AboutSpotlightCard cineCard className={styles.contactCard}>
-                <div className={styles.emailMeta}>
-                  <span className={styles.emailLabel}>Direct Email</span>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className={styles.emailValue}
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
+          <div className={styles.footerInner}>
+            <div className={styles.footerTop}>
+              <section className={styles.footerContact} aria-labelledby="footer-contact-title">
+                <div className={styles.footerEyebrow}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 5.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3h-1a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                  </svg>
+                  <span>06 — CONTACT</span>
                 </div>
-
-                <div className={styles.buttonRow}>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className={styles.btnPrimary}
-                  >
+                <h2 id="footer-contact-title" className={styles.contactTitle}>
+                  Have a project in mind?
+                </h2>
+                <p className={styles.footerLeadCopy}>
+                  Available for select freelance collaborations, product launches, and interactive web experiences. Let’s build something deliberate.
+                </p>
+                <div className={styles.footerActions}>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={styles.btnPrimary}>
                     <span>Email me</span>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                      className={`${styles.btnArrow} ${styles.btnArrowRight}`}
-                    >
-                      <path
-                        d="M5 12H19M19 12L13 6M19 12L13 18"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className={styles.btnSecondary}
-                  >
+                  <button type="button" onClick={handleCopyEmail} className={styles.btnSecondary}>
                     <span>{copied ? "Copied" : "Copy email"}</span>
                   </button>
-
-                  <a
-                    href="https://github.com/OriginLab-dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.btnSubtle}
-                  >
-                    <span>View GitHub</span>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                      className={`${styles.iconTeal} ${styles.btnArrow} ${styles.btnArrowDiag}`}
-                    >
-                      <path
-                        d="M7 17L17 7M17 7H9M17 7V15"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                  <a href="https://github.com/OriginLab-dev" target="_blank" rel="noopener noreferrer" className={styles.btnSecondary}>
+                    <span>View GitHub ↗</span>
                   </a>
                 </div>
-              </AboutSpotlightCard>
-            </div>
-          </section>
-          <div className={styles.footerDivider} aria-hidden="true" />
+              </section>
 
-        {/* SECTION 07 — Closing */}
-        <section className={styles.footerClosing}>
-            <span className={styles.eyebrowCopper}>07 — COLLECTION</span>
-            <div className={styles.footerRow}>
-              <div className={styles.footerCopy} data-paragraph-group>
-                <h2
-                  className={`${styles.displayHeading} ${styles.footerHeading}`}
-                  data-heading-reveal
-                >
-                  <span className={styles.headingLine} data-heading-line>
-                    Explore the collection
+              <div className={styles.collectionCard}>
+                <div className={styles.collectionCardHead}>
+                  <span className={styles.footerEyebrow}>07 — COLLECTION</span>
+                  <span className={styles.collectionIcon} aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+                      <rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+                      <rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+                      <rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+                    </svg>
                   </span>
-                </h2>
-                <p className={styles.bodyMuted} data-paragraph>
-                  Continue through the interactive visual studies inside FrameLab.
+                </div>
+                <h3 className={styles.collectionTitle}>Explore the collection</h3>
+                <p className={styles.collectionCopy}>
+                  Continue through the interactive visual studies, shader experiments, and motion prototypes inside FrameLab.
                 </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className={styles.footerEmail}
-                >
-                  {CONTACT_EMAIL}
-                </a>
+                <div className={styles.collectionCardFoot}>
+                  <Link href="/" className={styles.collectionLink}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>Back to gallery</span>
+                  </Link>
+                  <span className={styles.studyCount}>04 STUDIES</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.footerDirectory}>
+              <div className={styles.footerAbout}>
+                <div className={styles.footerWordmark}>
+                  <FrameLabLogo size={24} />
+                  <span>FrameLab</span>
+                </div>
+                <p>Independent creative web design and real-time engineering studio led by Pritam Das.</p>
+                <span className={styles.availabilityPill}>
+                  <span aria-hidden="true" /> OPEN FOR SELECT PROJECTS
+                </span>
               </div>
 
-              <Link href="/" className={styles.btnPrimary}>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className={`${styles.btnArrow} ${styles.btnArrowLeft}`}
-                >
-                  <path
-                    d="M19 12H5M5 12L11 6M5 12L11 18"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>Back to gallery</span>
-              </Link>
+              <nav className={styles.footerColumn} aria-label="Studio">
+                <h3>STUDIO</h3>
+                <a href="#practice">Practice</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#process">Process</a>
+                <a href="#design-guidance">Guidance</a>
+              </nav>
+
+              <nav className={styles.footerColumn} aria-label="Work">
+                <h3>WORK</h3>
+                <Link href="/">Gallery</Link>
+                <Link href="/experiences/orbital-atlas">Orbital Atlas</Link>
+                <Link href="/experiences/helio-drift">Helio Drift</Link>
+                <Link href="/experiences/concrete-rhythm">Concrete Rhythm</Link>
+              </nav>
+
+              <nav className={styles.footerColumn} aria-label="Connect">
+                <h3>CONNECT</h3>
+                <a className={styles.footerEmailLink} href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>
+                <a href="https://github.com/OriginLab-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </nav>
             </div>
-        </section>
+
+            <div className={styles.footerBase}>
+              <span>© 2026 FRAMELAB — PRITAM DAS. DESIGN &amp; REAL-TIME ENGINEERING.</span>
+              <a href="#about-opening">BACK TO TOP ↑</a>
+            </div>
+          </div>
         </footer>
       </main>
 
